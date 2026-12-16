@@ -74,18 +74,12 @@
     </p>
 
     <div class="hero-meta">
-      <p class="hero-desc" data-i18n-html="hero.desc">
-        At Fraunhofer HHI in Berlin, I build the photonic hardware behind AI and 6G: from 300&thinsp;GHz terahertz links beyond 200&thinsp;Gbit/s to neuromorphic photonic chips that compute in light. As Co-Founder &amp; CEO of <strong>LUXONNIC</strong>, I bring this to the optical transceivers AI data centers depend on.
-      </p>
       <div class="hero-actions">
         <a href="book.html" class="btn btn-primary">
           <span>Book 15 Minutes</span> &nbsp;&#128197;
         </a>
         <a href="#contact" class="btn btn-outline">
           <span data-i18n="hero.btn.collab">Let's Collaborate</span> &nbsp;&#8594;
-        </a>
-        <a href="https://www.luxonnic.com" target="_blank" rel="noopener" class="btn btn-outline">
-          <span data-i18n="hero.btn.luxonnic">Visit LUXONNIC</span> &nbsp;&#8594;
         </a>
       </div>
     </div>
@@ -105,6 +99,13 @@
   </div>
 
 </section>
+
+<!-- ── Statement ───────────────────────────────────────────────────────── -->
+<div class="statement">
+  <div class="container">
+    <p class="statement-text fade-up" data-i18n-html="hero.desc">At Fraunhofer HHI in Berlin, I build the photonic hardware behind AI and 6G: from 300&thinsp;GHz terahertz links beyond 200&thinsp;Gbit/s to neuromorphic photonic chips that compute in light. As Co-Founder &amp; CEO of <strong>LUXONNIC</strong>, I bring this to the optical transceivers AI data centers depend on.</p>
+  </div>
+</div>
 
 <!-- ── Affiliations ────────────────────────────────────────────────────── -->
 <div class="affils-section">
@@ -460,12 +461,6 @@
       <p class="venture-desc" data-i18n-html="venture.desc">
         <strong>LUXONNIC</strong> is developing the <strong>LUXONNICore</strong>, a photonic integrated circuit that performs signal equalization directly in the optical domain using photonic neural networks, replacing the power-hungry DSP chips inside next-generation (LPO/CPO) transceivers.
       </p>
-      <div class="pill-row venture-pills">
-        <span class="pill">Photonic Neural Networks</span>
-        <span class="pill">DSP-Free Optical Interconnects</span>
-        <span class="pill">AI Data Center Transceivers</span>
-        <span class="pill">6G Core Infrastructure</span>
-      </div>
       <p class="venture-meta" data-i18n-html="venture.meta">
         In development at <strong>Fraunhofer HHI</strong>, Department of Photonic Networks and Systems. A funding proposal has been submitted to the <strong>BMFTR xG-Incubator</strong> programme (StartUpConnect).
       </p>
@@ -532,7 +527,9 @@
         </div>
       </div>
 
-      <div class="pub-row fade-up delay-3">
+      <div class="pub-collapsible" id="pubCollapsible" hidden>
+
+      <div class="pub-row">
         <div class="pub-first-author-marker"></div>
         <span class="pub-row-num">04</span>
         <div class="pub-row-body">
@@ -545,7 +542,7 @@
         </div>
       </div>
 
-      <div class="pub-row fade-up delay-4">
+      <div class="pub-row">
         <div class="pub-first-author-marker"></div>
         <span class="pub-row-num">05</span>
         <div class="pub-row-body">
@@ -558,7 +555,7 @@
         </div>
       </div>
 
-      <div class="pub-row fade-up delay-5">
+      <div class="pub-row">
         <div class="pub-first-author-marker"></div>
         <span class="pub-row-num">06</span>
         <div class="pub-row-body">
@@ -570,8 +567,6 @@
           <span class="pub-year-tag">2022</span>
         </div>
       </div>
-
-      <div class="pub-collapsible" id="pubCollapsible" hidden>
 
         <div class="pub-row">
           <span class="pub-row-num" style="color:var(--text-3);">07</span>
@@ -614,7 +609,7 @@
     </div>
 
     <button type="button" class="pub-toggle fade-up" data-toggle-target="pubCollapsible">
-      <span data-i18n="pub.toggle.show" data-show>Show 3 more publications</span>
+      <span data-i18n="pub.toggle.show" data-show>Show 6 more publications</span>
       <span data-i18n="pub.toggle.hide" data-hide hidden>Show fewer</span> &nbsp;&#8595;
     </button>
 
@@ -650,9 +645,6 @@
         <span data-i18n="contact.city">Berlin, Germany</span>
       </div>
       <div class="hero-actions">
-        <a href="mailto:in-ho.baek@proton.me" class="btn btn-primary">
-          <span data-i18n="contact.btn.email">Send an Email</span> &nbsp;&#8594;
-        </a>
         <a href="about.html" class="btn btn-outline">
           <span data-i18n="contact.btn.about">About Me</span>
         </a>

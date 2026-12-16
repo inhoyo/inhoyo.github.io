@@ -212,7 +212,7 @@ if (!reduceMotion) {
   const list = document.querySelector('.news-list');
   if (!list) return;
   const rows = [...list.querySelectorAll('.news-row')];
-  const LIMIT = 5;
+  const LIMIT = 3;
   if (rows.length <= LIMIT) return;
   const extra = rows.slice(LIMIT);
   extra.forEach(r => { r.hidden = true; });

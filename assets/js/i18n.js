@@ -113,7 +113,7 @@ const TRANSLATIONS = {
     'pub.subtitle':  'Complete list of first-author and co-authored publications.<br /><a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>&nbsp;&bull;&nbsp;<a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Xplore</a>',
     'pub.submitted': 'Submitted',
     'pub.coauthor':  'Co-Author',
-    'pub.toggle.show': 'Show 3 more publications',
+    'pub.toggle.show': 'Show 6 more publications',
     'pub.toggle.hide': 'Show fewer',
     'pub.award':     'Paper Award — OECC 2026',
 
@@ -363,7 +363,7 @@ const TRANSLATIONS = {
     'pub.subtitle':  'Vollst&auml;ndige Liste der Erst- und Mitautoren-Publikationen.<br /><a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>&nbsp;&bull;&nbsp;<a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Xplore</a>',
     'pub.submitted': 'Eingereicht',
     'pub.coauthor':  'Mitautor',
-    'pub.toggle.show': '3 weitere Publikationen anzeigen',
+    'pub.toggle.show': '6 weitere Publikationen anzeigen',
     'pub.toggle.hide': 'Weniger anzeigen',
     'pub.award':     'Paper Award — OECC 2026',
 
@@ -610,7 +610,7 @@ const TRANSLATIONS = {
     'pub.subtitle':  '제1저자 및 공동 저자 논문 전체 목록.<br /><a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>&nbsp;&bull;&nbsp;<a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Xplore</a>',
     'pub.submitted': '제출됨',
     'pub.coauthor':  '공동 저자',
-    'pub.toggle.show': '논문 3개 더 보기',
+    'pub.toggle.show': '논문 6개 더 보기',
     'pub.toggle.hide': '간략히 보기',
     'pub.award':     'OECC 2026 논문상',
 
