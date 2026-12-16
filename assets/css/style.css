@@ -1704,3 +1704,10 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .statement { padding:clamp(6rem,14vw,11rem) 0; }
 .statement-text { font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(1.35rem,2.6vw,2.15rem); line-height:1.5; letter-spacing:-0.01em; color:var(--text-2); max-width:30em; margin:0 auto; }
 .statement-text strong { color:var(--accent); font-weight:800; }
+
+/* Softer hero videos: muted picture under a dark, faintly blue layer */
+.hero-video-panel video { opacity:0.7; filter:saturate(0.45) contrast(0.85) brightness(0.75); }
+.hero-video-panel::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(12,10,9,0.35) 0%, rgba(79,195,247,0.06) 45%, rgba(12,10,9,0.6) 100%);
+}
