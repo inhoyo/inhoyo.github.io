@@ -157,9 +157,27 @@
   }
   function stop() { running = false; }
 
+  /* anime.js: one light sweep crosses the stage the first time it is seen */
+  var sweepPlayed = false;
+  function playSweep() {
+    if (sweepPlayed || typeof anime === 'undefined') return;
+    sweepPlayed = true;
+    var sweep = document.createElement('div');
+    sweep.className = 'stage-sweep';
+    sweep.setAttribute('aria-hidden', 'true');
+    stage.appendChild(sweep);
+    anime({
+      targets: sweep,
+      translateX: ['-100%', '100%'],
+      duration: 1600,
+      easing: 'easeInOutSine',
+      complete: function () { sweep.remove(); }
+    });
+  }
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { start(); } else { stop(); }
+      if (entries[0].isIntersecting) { playSweep(); start(); } else { stop(); }
     }, { threshold: 0.05 }).observe(stage);
   } else {
     start();

@@ -24,10 +24,10 @@
     }
     .lang-btn {
       background: transparent;
-      color: rgba(237,232,227,0.65);
+      color: rgba(237,232,227,0.38);
       border: 1px solid transparent;
       padding: 5px 10px;
-      font-size: 0.75rem;
+      font-size: 0.65em;
       font-family: inherit;
       cursor: pointer;
       border-radius: 5px;
@@ -54,7 +54,7 @@
       }
       .lang-btn {
         padding: 5px 8px;
-        font-size: 0.7rem;
+        font-size: 0.6em;
       }
     }
   `;
@@ -66,9 +66,6 @@ const TRANSLATIONS = {
 
   /* ── ENGLISH ─────────────────────────────────────────────────────────── */
   en: {
-    'contact.lead': 'I’m always happy to hear about research, startups, or anything to do with light.',
-    'hero.btn.book': 'Book 15 minutes',
-    'hero.hello': 'Hi, I’m <span class="nowrap">In-Ho Baek.</span>',
     /* Navigation */
     'nav.home':         'Home',
     'nav.about':        'About',
@@ -104,12 +101,12 @@ const TRANSLATIONS = {
     'affiliations.title': 'Affiliations &amp; Memberships',
 
     /* Research spotlights */
-    'research.1.title': 'Very fast<br />wireless',
-    'research.1.text':  'Radio links at 300&thinsp;GHz, far above what your phone uses. Our link sent <strong>221&thinsp;Gbit/s</strong> over 500&thinsp;m across Berlin, a world record.',
-    'research.2.title': 'Links that<br />adapt',
-    'research.2.text':  'Connections that adjust their speed to conditions such as the weather, joining fibre and wireless for 6G. This was the heart of my PhD.',
-    'research.3.title': 'Chips that think<br />with light',
-    'research.3.text':  'Tiny photonic chips that use neural networks to clean up and read signals while they are still light, in less than a billionth of a second.',
+    'research.1.title': 'Terahertz Wireless<br />Communications',
+    'research.1.text':  'Experimental 300&thinsp;GHz (WR-3) transmission systems built on photonic upconversion, from PIN-photodiode transmitters to receiver-side DSP. Demonstrated throughputs beyond 200&thinsp;Gbit/s, with a record <strong>221&thinsp;Gb/s dual-polarisation</strong> link over 500&thinsp;m.',
+    'research.2.title': 'Adaptive Modulation &amp;<br />Converged 6G Links',
+    'research.2.text':  'Rate-adaptive probabilistic shaping approaching the Shannon limit, integrated into converged fiber&ndash;THz backhaul architectures for 6G. The subject of my PhD dissertation at TU Berlin.',
+    'research.3.title': 'Neuromorphic<br />Photonic Computing',
+    'research.3.text':  'Optical signal processing on integrated photonic chips using neural networks: modulation format identification, signal correction, and feature extraction, entirely in the optical domain at sub-nanosecond latency.',
 
     /* Publications */
     'pub.title':     'Publications',
@@ -212,25 +209,25 @@ const TRANSLATIONS = {
 
     /* ── Redesigned page sections ─────────────────────── */
     'hero.eyebrow':         'Scientist &nbsp;·&nbsp; PhD (Dr.-Ing.) &nbsp;·&nbsp; Co-Founder &amp; CEO, LUXONNIC',
-    'hero.headline':        'I’m working on chips that use light, so that AI can run on less&nbsp;energy.',
-    'hero.desc':            'I’m a scientist at Fraunhofer HHI in Berlin and the co-founder and CEO of <strong>LUXONNIC</strong>. I did my PhD at TU Berlin on sending data wirelessly at very high speeds.',
-    'hero.btn.collab':      'Say hello',
+    'hero.headline':        'Advancing <span class="accent-text">Photonic Computing</span><br>for AI &amp;<br>6G Networks',
+    'hero.desc':            'At Fraunhofer HHI in Berlin, I build the photonic hardware behind AI and 6G: from 300&thinsp;GHz terahertz links beyond 200&thinsp;Gbit/s to neuromorphic photonic chips that compute in light. As Co-Founder &amp; CEO of <strong>LUXONNIC</strong>, I bring this to the optical transceivers AI data centers depend on.',
+    'hero.btn.collab':      'Let\'s Collaborate',
     'hero.btn.luxonnic':    'Visit LUXONNIC',
     'affils.label':         'Affiliated with',
     'sec.00.label':         '01 &mdash; Latest News',
-    'sec.00.title':         'What’s new',
+    'sec.00.title':         'Latest News',
     'sec.00.desc':          'Recent updates on publications, awards, and teaching.',
     'sec.01.label':         '02 &mdash; Research',
-    'sec.01.title':         'What I work on',
-    'sec.01.desc':          'Moving more data, faster, with light and with radio.',
+    'sec.01.title':         'Areas of Focus',
+    'sec.01.desc':          'Neuromorphic photonic computing, and the optical links that carry data to and from it. Building the physical layer of AI and 6G.',
     'sec.venture.label':    '03 &mdash; Venture',
-    'sec.venture.title':    'LUXONNIC, my startup',
-    'sec.venture.desc':     'We’re rethinking a small but power-hungry part of every AI data centre: the optical transceiver, which turns electrical signals into light and back.',
+    'sec.venture.title':    'Building LUXONNIC',
+    'sec.venture.desc':     'Co-Founder &amp; CEO of an early-stage deep-tech venture, developed at Fraunhofer HHI, working to reinvent the optical transceiver for AI data centers.',
     'sec.02.label':         '04 &mdash; Publications',
-    'sec.02.title':         'Publications',
+    'sec.02.title':         'Research Output',
     'sec.02.desc':          'First-author papers highlighted. Full list on Google Scholar and IEEE Xplore.',
     'sec.04.label':         '05 &mdash; Contact',
-    'contact.statement':    'Let’s talk.',
+    'contact.statement':    'Let\'s build<br><span class="accent-text">what\'s next</span><br>in photonics.',
     'contact.btn.email':    'Send an Email',
     'contact.btn.about':    'About Me',
     'footer.tagline':       'On a Mission for Light',
@@ -296,7 +293,7 @@ const TRANSLATIONS = {
     'news.awardbw.text':    'Awarded the <strong>Baden-Württemberg Scholarship</strong>.',
     'venture.role':         'Co-Founder & CEO',
     'venture.tagline':      '&ldquo;Becoming the secret sauce of next-gen transceivers.&rdquo;',
-    'venture.desc':         'Today a power-hungry digital chip cleans up the signal. Our <strong>LUXONNICore</strong>, a photonic chip in development, aims to do that job with light instead.',
+    'venture.desc':         '<strong>LUXONNIC</strong> is developing the <strong>LUXONNICore</strong>, a photonic integrated circuit that performs signal equalization directly in the optical domain using photonic neural networks, replacing the power-hungry DSP chips inside next-generation (LPO/CPO) transceivers.',
     'venture.stat1.label':  'of an AI factory’s power goes to optical transceivers',
     'venture.stat2.label':  'per site, mostly spent on digital signal correction',
     'venture.stat3.label':  'target bit-per-Joule efficiency gain',
@@ -325,9 +322,6 @@ const TRANSLATIONS = {
 
   /* ── GERMAN ──────────────────────────────────────────────────────────── */
   de: {
-    'contact.lead': 'Ich freue mich über Nachrichten zu Forschung, Start-ups oder allem rund um Licht.',
-    'hero.btn.book': '15 Minuten buchen',
-    'hero.hello': 'Hallo, ich bin <span class="nowrap">In-Ho Baek.</span>',
     'nav.home':         'Startseite',
     'nav.about':        '\u00DCber mich',
     'nav.research':     'Forschung',
@@ -358,12 +352,12 @@ const TRANSLATIONS = {
 
     'affiliations.title': 'Zugeh&ouml;rigkeiten &amp; Mitgliedschaften',
 
-    'research.1.title': 'Sehr schneller<br />Funk',
-    'research.1.text':  'Funkstrecken bei 300&thinsp;GHz, weit über den Frequenzen Ihres Handys. Unsere Strecke hat <strong>221&thinsp;Gbit/s</strong> über 500&thinsp;m quer durch Berlin übertragen, ein Weltrekord.',
-    'research.2.title': 'Verbindungen, die<br />sich anpassen',
-    'research.2.text':  'Verbindungen, die ihr Tempo an Bedingungen wie das Wetter anpassen und Glasfaser und Funk für 6G zusammenführen. Das war der Kern meiner Promotion.',
-    'research.3.title': 'Chips, die mit<br />Licht denken',
-    'research.3.text':  'Winzige photonische Chips, die mit neuronalen Netzen Signale bereinigen und auslesen, solange sie noch Licht sind, in weniger als einer Milliardstelsekunde.',
+    'research.1.title': 'Terahertz-<br />Funkkommunikation',
+    'research.1.text':  'Experimentelle 300&thinsp;GHz-Funk\u00FCbertragungssysteme (WR-3) mit photonischer Aufw\u00E4rtskonvertierung, von PIN-Photodioden-Sendern bis zur empf&auml;ngerseitigen DSP. Durchs&auml;tze \u00FCber 200&thinsp;Gbit/s sowie ein Rekordwert von <strong>221&thinsp;Gb/s Dual-Polarisation</strong> \u00FCber 500&thinsp;m.',
+    'research.2.title': 'Adaptive Modulation &amp;<br />Konvergierte 6G-Verbindungen',
+    'research.2.text':  'Ratenadaptives probabilistisches Shaping nahe der Shannon-Grenze, integriert in konvergierte Glasfaser-THz-Backhaul-Architekturen f\u00FCr 6G. Das Thema meiner Doktorarbeit an der TU Berlin.',
+    'research.3.title': 'Neuromorphe<br />Photonische Datenverarbeitung',
+    'research.3.text':  'Optische Signalverarbeitung auf integrierten photonischen Chips mit neuronalen Netzwerken: Modulationsformaterkennung, Signalkorrektur und Merkmalsgewinnung, vollst\u00E4ndig im optischen Bereich mit Sub-Nanosekunden-Latenz.',
 
     'pub.title':     'Publikationen',
     'pub.subtitle':  'Vollst&auml;ndige Liste der Erst- und Mitautoren-Publikationen.<br /><a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>&nbsp;&bull;&nbsp;<a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Xplore</a>',
@@ -462,25 +456,25 @@ const TRANSLATIONS = {
     'about.contact.body':  'Fraunhofer-Institut f\u00FCr Nachrichtentechnik &mdash; Heinrich-Hertz-Institut (HHI)<br />Abteilung Photonische Netze und Systeme, Berlin, Deutschland<br /><br />E-Mail: <a href="mailto:in-ho.baek@proton.me">in-ho.baek@proton.me</a><br />LinkedIn: <a href="https://www.linkedin.com/in/in-ho-baek/" target="_blank" rel="noopener">linkedin.com/in/in-ho-baek</a><br />Google Scholar: <a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar-Profil</a><br />IEEE Xplore: <a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE-Autorenprofil</a>',
 
     'hero.eyebrow':         'Wissenschaftler &nbsp;·&nbsp; PhD (Dr.-Ing.) &nbsp;·&nbsp; Mitgründer &amp; CEO, LUXONNIC',
-    'hero.headline':        'Ich arbeite an Chips, die mit Licht rechnen, damit KI mit weniger Energie auskommt.',
-    'hero.desc':            'Ich bin Wissenschaftler am Fraunhofer HHI in Berlin sowie Mitgründer und CEO von <strong>LUXONNIC</strong>. An der TU Berlin habe ich darüber promoviert, wie man Daten sehr schnell drahtlos überträgt.',
-    'hero.btn.collab':      'Schreiben Sie mir',
+    'hero.headline':        'Fortschritte in <span class="accent-text">Photonischem Rechnen</span><br>für KI &amp;<br>6G-Netzwerke',
+    'hero.desc':            'Am Fraunhofer HHI in Berlin entwickle ich die photonische Hardware hinter KI und 6G: von 300-GHz-Terahertz-Strecken mit über 200&thinsp;Gbit/s bis zu neuromorphen photonischen Chips, die im Licht rechnen. Als Mitgründer &amp; CEO von <strong>LUXONNIC</strong> bringe ich das in die optischen Transceiver, auf die KI-Rechenzentren angewiesen sind.',
+    'hero.btn.collab':      'Zusammenarbeiten',
     'hero.btn.luxonnic':    'LUXONNIC besuchen',
     'affils.label':         'Zugeh\u00F6rigkeiten',
     'sec.00.label':         '01 &mdash; Neuigkeiten',
-    'sec.00.title':         'Neues',
+    'sec.00.title':         'Neuigkeiten',
     'sec.00.desc':          'Aktuelle Neuigkeiten zu Publikationen, Auszeichnungen und Lehre.',
     'sec.01.label':         '02 &mdash; Forschung',
-    'sec.01.title':         'Woran ich arbeite',
-    'sec.01.desc':          'Mehr Daten, schneller, mit Licht und mit Funk.',
+    'sec.01.title':         'Forschungsgebiete',
+    'sec.01.desc':          'Neuromorphes photonisches Rechnen und die optischen Verbindungen, die Daten dorthin und zurück tragen. Ich baue die physikalische Schicht von KI und 6G.',
     'sec.venture.label':    '03 &mdash; Venture',
-    'sec.venture.title':    'LUXONNIC, mein Start-up',
-    'sec.venture.desc':     'Wir denken ein kleines, aber stromhungriges Teil jedes KI-Rechenzentrums neu: den optischen Transceiver, der elektrische Signale in Licht wandelt und zurück.',
+    'sec.venture.title':    'LUXONNIC aufbauen',
+    'sec.venture.desc':     'Mitgr\u00FCnder &amp; CEO eines jungen Deep-Tech-Vorhabens am Fraunhofer HHI, das den optischen Transceiver f\u00FCr KI-Rechenzentren neu erfinden soll.',
     'sec.02.label':         '04 &mdash; Publikationen',
-    'sec.02.title':         'Publikationen',
+    'sec.02.title':         'Forschungsoutput',
     'sec.02.desc':          'Erstautor-Publikationen hervorgehoben. Vollst\u00E4ndige Liste auf Google Scholar und IEEE Xplore.',
     'sec.04.label':         '05 &mdash; Kontakt',
-    'contact.statement':    'Lassen Sie uns reden.',
+    'contact.statement':    'Lass uns <span class="accent-text">das N&auml;chste</span><br>in der Photonik gestalten.',
     'contact.btn.email':    'E-Mail senden',
     'contact.btn.about':    '\u00DCber mich',
     'footer.tagline':       'Auf einer Mission f&uuml;r Licht',
@@ -564,7 +558,7 @@ const TRANSLATIONS = {
     'about.exp.luxonnic.li4':    'Aufbau des Gründungsteams mit Mahdi Kaveh (CTO) und Dr. Colja Schubert (Wissenschaftlicher Berater), Fraunhofer HHI',
     'venture.role':         'Mitgründer & CEO',
     'venture.tagline':      '&bdquo;Die Geheimzutat der Next-Gen-Transceiver werden.&ldquo;',
-    'venture.desc':         'Heute bereinigt ein stromhungriger Digitalchip das Signal. Unser <strong>LUXONNICore</strong>, ein photonischer Chip in Entwicklung, soll diese Aufgabe mit Licht übernehmen.',
+    'venture.desc':         '<strong>LUXONNIC</strong> entwickelt den <strong>LUXONNICore</strong>, einen photonischen integrierten Schaltkreis, der die Signalentzerrung mittels photonischer neuronaler Netze direkt in der optischen Domäne durchführt und so die energiehungrigen DSP-Chips in Transceivern der nächsten Generation (LPO/CPO) ersetzt.',
     'venture.stat1.label':  'der Energie einer KI-Fabrik entfällt auf optische Transceiver',
     'venture.stat2.label':  'pro Standort, größtenteils für digitale Signalentzerrung',
     'venture.stat3.label':  'angestrebte Bit-pro-Joule-Effizienzsteigerung',
@@ -575,9 +569,6 @@ const TRANSLATIONS = {
 
   /* ── KOREAN ──────────────────────────────────────────────────────────── */
   ko: {
-    'contact.lead': '연구, 스타트업, 빛에 관한 이야기라면 언제든 환영합니다.',
-    'hero.btn.book': '15분 예약하기',
-    'hero.hello': '안녕하세요,<br><span class="nowrap">백인호입니다.</span>',
     'nav.home':         '홈',
     'nav.about':        '소개',
     'nav.research':     '연구',
@@ -608,12 +599,12 @@ const TRANSLATIONS = {
 
     'affiliations.title': '소속 및 회원 자격',
 
-    'research.1.title': '아주 빠른<br />무선 통신',
-    'research.1.text':  '휴대폰이 쓰는 것보다 훨씬 높은 300&thinsp;GHz 무선 링크입니다. 베를린 도심 500&thinsp;m 거리에서 <strong>221&thinsp;Gbit/s</strong>를 전송해 세계 기록을 세웠습니다.',
-    'research.2.title': '상황에 맞추는<br />링크',
-    'research.2.text':  '날씨 같은 조건에 따라 속도를 조절하며, 6G를 위해 광섬유와 무선을 잇습니다. 제 박사 연구의 핵심이었습니다.',
-    'research.3.title': '빛으로<br />생각하는 칩',
-    'research.3.text':  '신경망을 이용하는 아주 작은 포토닉 칩으로, 신호가 아직 빛인 상태에서 10억분의 1초도 안 되는 시간에 신호를 다듬고 읽어냅니다.',
+    'research.1.title': '테라헤르츠<br />무선 통신',
+    'research.1.text':  '광자 업변환 기반의 실험적 300&thinsp;GHz(WR-3) 무선 전송 시스템으로, PIN 광검출기 송신기부터 수신단 DSP까지 다룹니다. 200&thinsp;Gbit/s를 넘는 전송률과 500&thinsp;m 거리에서 기록적인 <strong>221&thinsp;Gb/s 이중 편파</strong> 전송을 시연했습니다.',
+    'research.2.title': '적응형 변조 &amp;<br />융합형 6G 링크',
+    'research.2.text':  '섀넌 한계에 근접하는 전송률 적응형 확률적 성상 형성을 융합형 광섬유&ndash;THz 백홀 아키텍처에 적용합니다. TU 베를린 박사 논문의 주제입니다.',
+    'research.3.title': '뉴로모픽<br />포토닉 컴퓨팅',
+    'research.3.text':  '신경망을 활용한 집적 포토닉 칩 기반 광학 신호 처리로, 변조 형식 식별, 신호 보정, 특징 추출을 나노초 이하의 지연 시간으로 완전히 광 영역에서 수행합니다.',
 
     'pub.title':     '논문',
     'pub.subtitle':  '제1저자 및 공동 저자 논문 전체 목록.<br /><a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>&nbsp;&bull;&nbsp;<a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Xplore</a>',
@@ -712,25 +703,25 @@ const TRANSLATIONS = {
     'about.contact.body':  '프라운호퍼 통신 연구소 &mdash; 하인리히 헤르츠 연구소 (HHI)<br />광자 네트워크 및 시스템 부서, 베를린, 독일<br /><br />이메일: <a href="mailto:in-ho.baek@proton.me">in-ho.baek@proton.me</a><br />LinkedIn: <a href="https://www.linkedin.com/in/in-ho-baek/" target="_blank" rel="noopener">linkedin.com/in/in-ho-baek</a><br />Google Scholar: <a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar 프로필</a><br />IEEE Xplore: <a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE 저자 프로필</a>',
 
     'hero.eyebrow':         '연구원 &nbsp;·&nbsp; 박사(Dr.-Ing.) &nbsp;·&nbsp; LUXONNIC 공동창업자 &amp; CEO',
-    'hero.headline':        'AI가 더 적은 에너지로 돌아갈 수 있도록, 빛을 사용하는 칩을 만들고 있습니다.',
-    'hero.desc':            '베를린 프라운호퍼 HHI의 연구원이자 <strong>LUXONNIC</strong>의 공동창업자 &amp; CEO입니다. TU 베를린에서 데이터를 아주 빠르게 무선으로 보내는 연구로 박사 학위를 받았습니다.',
-    'hero.btn.collab':      '인사 나누기',
+    'hero.headline':        '<span class="accent-text">포토닉 컴퓨팅</span>으로<br>AI와 6G 네트워크의<br>발전을 선도하다',
+    'hero.desc':            '프라운호퍼 HHI 베를린에서 AI와 6G를 뒷받침하는 포토닉 하드웨어를 개발합니다. 300&thinsp;GHz 테라헤르츠 링크에서 200&thinsp;Gbit/s 이상의 전송률을 구현하고, 빛으로 연산하는 뉴로모픽 포토닉 칩을 연구합니다. 또한 AI 데이터센터의 광 트랜시버를 혁신하는 <strong>LUXONNIC</strong>의 공동창업자 &amp; CEO입니다.',
+    'hero.btn.collab':      '협력 문의',
     'hero.btn.luxonnic':    'LUXONNIC 방문',
     'affils.label':         '소속',
     'sec.00.label':         '01 &mdash; 최신 소식',
-    'sec.00.title':         '새 소식',
+    'sec.00.title':         '최신 소식',
     'sec.00.desc':          '논문, 수상, 강의에 관한 최신 소식입니다.',
     'sec.01.label':         '02 &mdash; 연구',
-    'sec.01.title':         '하는 일',
-    'sec.01.desc':          '빛과 전파로 더 많은 데이터를 더 빠르게 옮깁니다.',
+    'sec.01.title':         '연구 분야',
+    'sec.01.desc':          '뉴로모픽 포토닉 컴퓨팅과 데이터를 실어 나르는 광 링크, AI와 6G의 물리 계층을 구축합니다.',
     'sec.venture.label':    '03 &mdash; 벤처',
-    'sec.venture.title':    '제 스타트업, LUXONNIC',
-    'sec.venture.desc':     'AI 데이터센터에서 작지만 전기를 많이 쓰는 부품, 전기 신호와 빛을 서로 바꾸는 광 트랜시버를 새롭게 만들고 있습니다.',
+    'sec.venture.title':    'LUXONNIC 구축하기',
+    'sec.venture.desc':     '프라운호퍼 HHI에서 키우고 있는 초기 단계 딥테크 벤처의 공동창업자 &amp; CEO로서, AI 데이터센터용 광 트랜시버를 혁신하고자 합니다.',
     'sec.02.label':         '04 &mdash; 논문',
-    'sec.02.title':         '논문',
+    'sec.02.title':         '연구 성과',
     'sec.02.desc':          '제1저자 논문 강조 표시. 전체 목록은 Google Scholar 및 IEEE Xplore에서 확인하세요.',
     'sec.04.label':         '05 &mdash; 연락처',
-    'contact.statement':    '이야기 나눠요.',
+    'contact.statement':    '<span class="accent-text">포토닉스의 다음 단계</span>를<br>함께 만들어 갑시다.',
     'contact.btn.email':    '이메일 보내기',
     'contact.btn.about':    '소개 보기',
     'footer.tagline':       '빛을 위한 미션',
@@ -814,7 +805,7 @@ const TRANSLATIONS = {
     'about.exp.luxonnic.li4':    'Mahdi Kaveh(CTO), Dr. Colja Schubert(과학 자문, 프라운호퍼 HHI)와 함께 창업팀 구성 중',
     'venture.role':         '공동창업자 & CEO',
     'venture.tagline':      '&ldquo;차세대 트랜시버의 비밀 병기가 되다.&rdquo;',
-    'venture.desc':         '지금은 전력 소모가 큰 디지털 칩이 신호를 다듬습니다. 개발 중인 포토닉 칩 <strong>LUXONNICore</strong>는 그 일을 빛으로 해내는 것이 목표입니다.',
+    'venture.desc':         '<strong>LUXONNIC</strong>은 광자 신경망을 이용해 광 영역에서 직접 신호 등화를 수행하는 광집적회로 <strong>LUXONNICore</strong>를 개발하고 있으며, 이는 차세대(LPO/CPO) 트랜시버 내부의 전력 소모가 큰 DSP 칩을 대체합니다.',
     'venture.stat1.label':  'AI 팩토리 전력 중 광 트랜시버가 차지하는 비중',
     'venture.stat2.label':  '사이트당 소비 전력, 대부분 디지털 신호 보정에 사용',
     'venture.stat3.label':  '목표 비트당 에너지 효율 개선',
