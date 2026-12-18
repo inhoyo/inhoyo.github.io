@@ -1711,3 +1711,18 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(180deg, rgba(12,10,9,0.35) 0%, rgba(79,195,247,0.06) 45%, rgba(12,10,9,0.6) 100%);
 }
+
+/* ── Photo band ─────────────────────────────────────────────────────── */
+.photo-band { overflow:hidden; background:var(--bg); padding:2.5rem 0; }
+.photo-band-track { display:flex; width:max-content; animation:photoBand 70s linear infinite; }
+.photo-band-dup { display:flex; }
+.photo-band img { height:clamp(200px,32vw,340px); width:auto; display:block; margin-right:.75rem; border-radius:4px;
+  filter:grayscale(1) brightness(.62) contrast(1.05); transition:filter .5s ease; }
+.photo-band img:hover { filter:grayscale(.2) brightness(.9); }
+.photo-band:hover .photo-band-track { animation-play-state:paused; }
+@keyframes photoBand { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) {
+  .photo-band { overflow-x:auto; }
+  .photo-band-track { animation:none; }
+  .photo-band-dup { display:none; }
+}
