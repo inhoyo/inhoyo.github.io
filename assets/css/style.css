@@ -1238,8 +1238,8 @@ html[lang="de"] :where(
   /* Video strip — side by side below the text */
   .hero-right {
     display: flex;
-    flex-direction: row;
-    height: clamp(320px, 55vh, 480px);
+    flex-direction: column;
+    height: clamp(300px, 46vh, 420px);
     border-top: 1px solid var(--border);
     position: relative;
   }
@@ -1712,29 +1712,29 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   background:linear-gradient(180deg, rgba(12,10,9,0.35) 0%, rgba(79,195,247,0.06) 45%, rgba(12,10,9,0.6) 100%);
 }
 
-/* ── Photo band ─────────────────────────────────────────────────────── */
-.photo-band { overflow:hidden; background:var(--bg); padding:2.5rem 0; }
-.photo-band-track { display:flex; width:max-content; animation:photoBand 38s linear infinite; }
-.photo-band-dup { display:flex; }
-.photo-band img, .photo-band video {
-  height:clamp(220px,58vw,340px); width:auto; display:block; flex:none;
-  margin-right:.75rem; border-radius:4px; object-fit:cover;
-  filter:grayscale(1) brightness(.62) contrast(1.05); transition:filter .5s ease; }
-.photo-band img:hover, .photo-band video:hover { filter:grayscale(.2) brightness(.9); }
-.photo-band:hover .photo-band-track { animation-play-state:paused; }
-@keyframes photoBand { to { transform:translateX(-50%); } }
+/* ── Hero band: photos + clips, black & white, auto-scrolling ─────────── */
+.hero-band { gap:.6rem; }
+.hb-col { flex:1; min-width:0; min-height:0; overflow:hidden; position:relative; }
+.hb-track { display:flex; }
+.hb-col img, .hb-col video {
+  display:block; flex:none; object-fit:cover; border-radius:6px;
+  filter:grayscale(1) brightness(.72) contrast(1.05); }
 
-/* Desktop: taller, cinematic band with faded edges and a gentler per-pixel pace */
-@media (min-width:1000px) {
-  .photo-band { padding:4rem 0; }
-  .photo-band-track { animation-duration:70s; }
-  .photo-band img, .photo-band video { height:clamp(380px,34vw,520px); margin-right:1rem; border-radius:6px; }
-  .photo-band {
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+/* Mobile: two swipeable rows (auto-scroll pauses while you touch) */
+@media (max-width:768px) {
+  .hero-band { padding:.6rem 0; }
+  .hb-col { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .hb-col::-webkit-scrollbar { display:none; }
+  .hb-track { flex-direction:row; height:100%; }
+  .hb-col img, .hb-col video { height:100%; width:auto; margin-right:.6rem; }
 }
-@media (prefers-reduced-motion:reduce) {
-  .photo-band { overflow-x:auto; }
-  .photo-band-track { animation:none; }
-  .photo-band-dup { display:none; }
+
+/* Desktop: two vertical columns drifting in opposite directions */
+@media (min-width:769px) {
+  .hero-right.hero-band { flex-direction:row; gap:clamp(.6rem,1.2vw,1rem); padding:0 var(--pad-x) 0 0; overflow:hidden; }
+  .hb-col {
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent); }
+  .hb-track { flex-direction:column; }
+  .hb-col img, .hb-col video { width:100%; height:auto; margin-bottom:clamp(.6rem,1.2vw,1rem); }
 }

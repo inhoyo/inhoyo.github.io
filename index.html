@@ -85,17 +85,20 @@
     </div>
   </div>
 
-  <div class="hero-right">
-    <div class="hero-video-panel">
-      <video autoplay loop muted playsinline>
-        <source src="images/backvid.mp4" type="video/mp4" />
-      </video>
-    </div>
-    <div class="hero-video-panel">
-      <video autoplay loop muted playsinline>
-        <source src="images/lectura.mp4" type="video/mp4" />
-      </video>
-    </div>
+  <div class="hero-right hero-band" id="heroBand" aria-label="Photos and clips from talks and events">
+    <div class="hb-col" data-dir="fwd"><div class="hb-track">
+      <img src="images/band/band-1.jpg" alt="Listening during a CDL Berlin session" decoding="async" />
+      <video src="images/backvid.mp4" style="aspect-ratio:720/1280" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <img src="images/band/band-5.jpg" alt="Pitching to the audience" decoding="async" />
+      <img src="images/band/band-2.jpg" alt="By the CDL Berlin banner" decoding="async" />
+      <img src="images/band/band-3.jpg" alt="Speaking at a Deep Tech event" decoding="async" />
+    </div></div>
+    <div class="hb-col" data-dir="rev"><div class="hb-track">
+      <img src="images/band/band-7.jpg" alt="Presenting in the CDL Berlin hall" decoding="async" />
+      <video src="images/lectura.mp4" style="aspect-ratio:480/848" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <img src="images/band/band-4.jpg" alt="Speaking at a Deep Tech event" decoding="async" />
+      <img src="images/band/band-6.jpg" alt="Portrait" decoding="async" />
+    </div></div>
   </div>
 
 </section>
@@ -624,32 +627,6 @@
   </div>
 </section>
 
-<!-- ── Photo band ──────────────────────────────────────────────────────── -->
-<section class="photo-band" aria-label="Photos and clips from talks and events">
-  <div class="photo-band-track">
-    <img src="images/band/band-1.jpg" alt="Listening during a CDL Berlin session" loading="lazy" decoding="async" />
-    <video src="images/backvid.mp4" style="aspect-ratio:720/1280" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-    <img src="images/band/band-5.jpg" alt="Pitching to the audience" loading="lazy" decoding="async" />
-    <img src="images/band/band-2.jpg" alt="By the CDL Berlin banner" loading="lazy" decoding="async" />
-    <video src="images/lectura.mp4" style="aspect-ratio:480/848" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-    <img src="images/band/band-3.jpg" alt="Speaking at a Deep Tech event" loading="lazy" decoding="async" />
-    <img src="images/band/band-7.jpg" alt="Presenting in the CDL Berlin hall" loading="lazy" decoding="async" />
-    <img src="images/band/band-4.jpg" alt="Speaking at a Deep Tech event" loading="lazy" decoding="async" />
-    <img src="images/band/band-6.jpg" alt="Portrait" loading="lazy" decoding="async" />
-    <span class="photo-band-dup" aria-hidden="true">
-    <img src="images/band/band-1.jpg" alt="" loading="lazy" decoding="async" />
-    <video src="images/backvid.mp4" style="aspect-ratio:720/1280" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-    <img src="images/band/band-5.jpg" alt="" loading="lazy" decoding="async" />
-    <img src="images/band/band-2.jpg" alt="" loading="lazy" decoding="async" />
-    <video src="images/lectura.mp4" style="aspect-ratio:480/848" autoplay loop muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-    <img src="images/band/band-3.jpg" alt="" loading="lazy" decoding="async" />
-    <img src="images/band/band-7.jpg" alt="" loading="lazy" decoding="async" />
-    <img src="images/band/band-4.jpg" alt="" loading="lazy" decoding="async" />
-    <img src="images/band/band-6.jpg" alt="" loading="lazy" decoding="async" />
-    </span>
-  </div>
-</section>
-
 <!-- ── Contact ─────────────────────────────────────────────────────────── -->
 <section class="section contact-section" id="contact">
   <div class="container">
@@ -702,6 +679,7 @@
 </footer>
 
 <script src="assets/js/app.js"></script>
+<script src="assets/js/hero-band.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/bundled/locomotive-scroll.min.js"></script>
 <script src="assets/js/smooth-scroll.js"></script>
 <script src="assets/js/i18n.js"></script>
