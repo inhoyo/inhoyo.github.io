@@ -14,9 +14,28 @@
       var c = el.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
       if (c.tagName === 'IMG') c.alt = '';
+      c.draggable = false;
       track.appendChild(c);
     });
     col._pos = 0; col._hold = 0;
+  });
+
+  // cloneNode drops the muted *property*, which makes browsers refuse autoplay:
+  // set it explicitly, and (re)start every clip while it is on screen.
+  var vids = [].slice.call(band.querySelectorAll('video'));
+  vids.forEach(function (v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.draggable = false; });
+  function kick(v) { if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) kick(e.target); });
+    }, { root: null, threshold: 0.05 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  vids.forEach(function (v) { v.addEventListener('pause', function () {
+    if (!document.hidden && !v.ended) setTimeout(function () { var r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) kick(v); }, 150); }); });
+  ['pointerdown', 'touchstart', 'scroll'].forEach(function (e) {
+    window.addEventListener(e, function () { vids.forEach(kick); }, { once: true, passive: true });
   });
 
   function horiz() { return mq.matches; }
@@ -40,6 +59,30 @@
         else if (h > 0 && p <= 0) set(col, p + h);
       }
     }, { passive: true });
+  });
+
+  // Desktop: grab and drag with the mouse (wheel is left alone so the page still scrolls)
+  cols.forEach(function (col) {
+    var down = false, y0 = 0, p0 = 0;
+    col.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || horiz() || e.button !== 0) return;
+      down = true; y0 = e.clientY; p0 = col.scrollTop;
+      col.setPointerCapture(e.pointerId); col.classList.add('is-drag');
+    });
+    col.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var h = half(col), v = p0 - (e.clientY - y0);
+      v = ((v % h) + h) % h;
+      col.scrollTop = v; col._pos = v; col._hold = performance.now() + 1200;
+    });
+    var up = function (e) {
+      if (!down) return;
+      down = false; col.classList.remove('is-drag');
+      col._hold = performance.now() + 1200;
+      try { col.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    col.addEventListener('pointerup', up);
+    col.addEventListener('pointercancel', up);
   });
 
   function tick(t) {
