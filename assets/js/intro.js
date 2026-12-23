@@ -13,7 +13,7 @@
   var html = document.documentElement;
   var done = false;
   var fallbackTimer = null;
-  var TITLE_AT = 6.3; // seconds into the video, once the mark has formed
+  var TITLE_AT = 4.1; // seconds into the video, once the mark has formed
 
   function markSeen() {
     try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* storage blocked: fine */ }
@@ -64,13 +64,13 @@
   var source;
   [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(function (f) {
     source = document.createElement('source');
-    source.src = base + '.' + f[0] + '?v=2';
+    source.src = base + '.' + f[0] + '?v=3';
     source.type = f[1];
     video.appendChild(source);
   });
   source.addEventListener('error', finish); // fires when no source could be played
   video.addEventListener('error', finish);
-  video.addEventListener('ended', finish);
+  video.addEventListener('ended', function () { setTimeout(finish, 600); }); // let the title be read
   video.addEventListener('timeupdate', function () {
     if (video.currentTime >= TITLE_AT) overlay.classList.add('is-title-on');
   });
