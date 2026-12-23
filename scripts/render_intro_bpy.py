@@ -1,5 +1,6 @@
 """
 Landing intro "Teaching light to think" (Blender 5.x / bpy, Cycles).
+Times below are story time; the video plays them SPEED times faster.
 
   0.0 - 1.7 s  a light signal flies in through 3D space and enters the brainstem
   1.6 - 3.4 s  a side-view brain draws itself on a flat plane
@@ -10,7 +11,7 @@ Landing intro "Teaching light to think" (Blender 5.x / bpy, Cycles).
 The video has no text, so the page can set the title responsively.
 
 Env vars:  OUT (PNG dir, required), CUT=landscape|portrait, SCALE (1.0 = full
-resolution), SAMPLES (24), FRAMES ("1-240" or "20,60,200").
+resolution), SAMPLES (24), FRAMES ("1-166" or "20,60,150").
 
 Encode (glow is added here, Cycles has no bloom):
   ffmpeg -framerate 30 -i OUT/f_%04d.png -filter_complex \
@@ -29,13 +30,14 @@ OUT = os.environ["OUT"]
 CUT = os.environ.get("CUT", "landscape")
 SCALE = float(os.environ.get("SCALE", 1.0))
 SAMPLES = int(os.environ.get("SAMPLES", 24))
-FRAMES = os.environ.get("FRAMES", "1-240")
-FPS, LAST = 30, 240
+FPS = 30
+SPEED = 1.45  # the timeline below is written in 8 s "story time", played this much faster
+FRAMES = os.environ.get("FRAMES", f"1-{round(8.0 * FPS / SPEED)}")
 random.seed(5)
 
 
 def F(t):
-    return int(round(t * FPS)) + 1
+    return int(round(t * FPS / SPEED)) + 1
 
 
 def clamp(u):
@@ -368,7 +370,7 @@ for k in range(TAIL):
     o = link(bpy.data.objects.new(f"sig{k}", me))
     lag = k * 0.0024
     for f in range(1, F(ARRIVE + 0.45) + 1):
-        t = (f - 1) / FPS
+        t = (f - 1) / FPS * SPEED
         u = (t / ARRIVE) ** 1.15 if t > 0 else 0.0
         o.location = spline3(u * 1.0 - lag)
         o.keyframe_insert("location", frame=f)
@@ -456,17 +458,6 @@ for n, poly in enumerate(icon):
     visible(link(bpy.data.objects.new(f"icon{n}", me)), t_from=6.0)
     o, _ = stroke(f"rim{n}", [v3(p, -0.01) for p in poly + [poly[0]]], rim_mat, 0.01)
     visible(o, t_from=5.8)
-
-# a last light signal runs through the slit of the mark
-slit_mat, _ = material("slit", (130, 225, 255), 2.2)
-half = ICON_SIZE / 2 + 0.55
-slit_z = ICON_Z - (269.4 - 268.85) * ICON_SIZE / 479.67
-o, cd = stroke("slit", [(-half, -0.02, slit_z), (half, -0.02, slit_z)], slit_mat, 0.011)
-for t, a, b in [(6.55, 0.0, 0.0), (7.05, 0.0, 1.0)]:
-    cd.bevel_factor_start, cd.bevel_factor_end = a, b
-    cd.keyframe_insert("bevel_factor_start", frame=F(t))
-    cd.keyframe_insert("bevel_factor_end", frame=F(t))
-visible(o, t_from=6.55)
 
 # ------------------------------------------------------------------ brain -> mark particles
 total = [arc_lengths(p)[-1] for p in brain_paths]
