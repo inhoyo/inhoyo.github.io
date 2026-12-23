@@ -1,6 +1,7 @@
 /* ── Intro overlay: "Teaching light to think" plays once per browser session ──
-   Primary: real-time WebGL scene (assets/js/intro-scene.js).
-   Fallback: the pre-rendered video, when WebGL or the module is unavailable.   */
+   A pre-rendered Blender video: a light signal becomes a brain, its connections
+   light up, and they flow into the LUXONNIC mark. The title is HTML, so it
+   stays sharp and fits any screen.                                            */
 (function () {
   'use strict';
 
@@ -8,13 +9,11 @@
   var overlay = document.getElementById('intro');
   if (!overlay) return;
   var video = document.getElementById('introVideo');
-  var sceneHost = document.getElementById('introScene');
   var skip = document.getElementById('introSkip');
   var html = document.documentElement;
   var done = false;
   var fallbackTimer = null;
-  var titleTimer = null;
-  var scene = null;
+  var TITLE_AT = 6.3; // seconds into the video, once the mark has formed
 
   function markSeen() {
     try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* storage blocked: fine */ }
@@ -32,11 +31,9 @@
     if (done) return;
     done = true;
     clearTimeout(fallbackTimer);
-    clearTimeout(titleTimer);
     markSeen();
     html.classList.remove('intro-lock');
     if (video) { try { video.pause(); } catch (e) { /* ignore */ } }
-    if (scene) { try { scene.stop(); } catch (e) { /* ignore */ } scene = null; }
     overlay.classList.add('is-hidden');
     overlay.setAttribute('aria-hidden', 'true');
     var gone = false;
@@ -47,46 +44,39 @@
 
   // Skip entirely for returning visitors in this session, or reduced-motion users.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (alreadySeen() || reduce) {
+  if (alreadySeen() || reduce || !video) {
     removeOverlay();
     return;
   }
 
   html.classList.add('intro-lock');
-  // Keep the old video (and its poster frame) hidden until we know it is needed.
-  if (video) video.style.display = 'none';
   if (skip) skip.addEventListener('click', finish);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') finish();
   });
 
-  // Safety net: never trap the page if playback or rendering stalls.
+  // Safety net: never trap the page if playback stalls.
   fallbackTimer = setTimeout(finish, 14000);
 
-  function playVideo() {
-    if (!video) { finish(); return; }
-    if (sceneHost) sceneHost.style.display = 'none';
-    video.style.display = 'block';
-    video.addEventListener('ended', finish);
-    video.addEventListener('error', finish);
-    var p = video.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () { finish(); }); // autoplay blocked: show the landing page
-    }
-  }
-
-  // Load the WebGL scene; if that is not possible here, fall back to the video.
-  // Relative to this script (assets/js/), so "./" makes it a URL, not a bare module specifier
-  var sceneUrl = './intro-scene.js';
-  import(sceneUrl).then(function (mod) {
-    if (done) return;
-    var handle = sceneHost ? mod.startIntroScene(sceneHost, finish) : null;
-    if (!handle) { playVideo(); return; }
-    scene = handle;
-    if (video) video.style.display = 'none';
-    // The title fades in over the scene; the video fallback has its own title.
-    titleTimer = setTimeout(function () { overlay.classList.add('is-title-on'); }, 3400);
-  }).catch(function () {
-    if (!done) playVideo();
+  // Phones held upright get their own cut, so nothing is cropped away.
+  var portrait = window.matchMedia && window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+  var base = 'assets/video/teaching-light' + (portrait ? '-portrait' : '');
+  var source;
+  [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(function (f) {
+    source = document.createElement('source');
+    source.src = base + '.' + f[0] + '?v=2';
+    source.type = f[1];
+    video.appendChild(source);
   });
+  source.addEventListener('error', finish); // fires when no source could be played
+  video.addEventListener('error', finish);
+  video.addEventListener('ended', finish);
+  video.addEventListener('timeupdate', function () {
+    if (video.currentTime >= TITLE_AT) overlay.classList.add('is-title-on');
+  });
+  video.load();
+  var p = video.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(function () { finish(); }); // autoplay blocked: show the landing page
+  }
 })();

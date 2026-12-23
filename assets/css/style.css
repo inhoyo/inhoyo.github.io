@@ -1608,29 +1608,16 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 .intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-/* Hidden by default: the old video (and its poster) must never flash before the scene.
-   intro.js switches it on only for the fallback. */
 .intro-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
-  background: #03060c;
-}
-/* Real-time intro scene (assets/js/intro-scene.js) */
-.intro-scene {
-  position: absolute;
-  inset: 0;
-}
-.intro-scene canvas {
-  width: 100%;
-  height: 100%;
   display: block;
 }
 .intro-title {
   position: absolute;
   left: 50%;
-  bottom: 15%;
+  bottom: 17%;
   margin: 0;
   transform: translate(-50%, 8px);
   white-space: nowrap;
@@ -1742,3 +1729,35 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   .hb-col { cursor:grab; user-select:none; -webkit-user-select:none; touch-action:pan-y; }
   .hb-col.is-drag { cursor:grabbing; }
 }
+
+/* ── Publications: a light signal runs down the list (assets/js/pub-beam.js) ── */
+.pub-list { position: relative; }
+.pub-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 2px;
+  background: rgba(79,195,247,0.12);
+  pointer-events: none;
+}
+.pub-beam-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(0);
+  background: linear-gradient(to bottom, rgba(79,195,247,0.25), #4FC3F7);
+}
+.pub-beam-head {
+  position: absolute;
+  left: -3px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eafaff;
+  box-shadow: 0 0 10px 3px rgba(79,195,247,0.8);
+}
+.pub-row-num { transition: color 0.4s ease, text-shadow 0.4s ease; }
+.pub-row.is-lit .pub-row-num { color: #4FC3F7 !important; text-shadow: 0 0 10px rgba(79,195,247,0.8); }
+@media (max-width: 736px) { .pub-beam { left: -10px; } }
