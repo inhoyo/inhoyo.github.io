@@ -7,13 +7,8 @@
   <meta name="description" content="Scientist at Fraunhofer HHI, PhD (Dr.-Ing.) at TU Berlin, and Co-Founder & CEO of LUXONNIC — advancing neuromorphic photonic computing, photonic neural transceivers for AI infrastructure, and 6G photonic networks." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💡</text></svg>" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <!-- Start downloading the intro scene and its three.js modules while the page parses -->
-  <link rel="modulepreload" href="assets/js/intro-scene.js" />
+  <!-- three.js for the LUXONNIC chip in the venture section -->
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/+esm" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js/+esm" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js/+esm" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js/+esm" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js/+esm" crossorigin />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,14 +64,9 @@
 
 <!-- ── Intro: "Teaching light to think" (plays once per browser session) ── -->
 <div class="intro" id="intro" role="dialog" aria-label="Intro: Teaching light to think">
-  <div class="intro-scene" id="introScene" aria-hidden="true"></div>
+  <!-- Blender render (scripts/render_intro_bpy.py); intro.js picks the landscape or portrait cut -->
+  <video class="intro-video" id="introVideo" muted playsinline preload="none" aria-hidden="true"></video>
   <p class="intro-title">Teaching light to think</p>
-  <!-- Fallback only: shown when WebGL is unavailable (see assets/js/intro.js) -->
-  <video class="intro-video" id="introVideo" muted playsinline preload="none"
-         poster="assets/video/teaching-light-poster.jpg">
-    <source src="assets/video/teaching-light.mp4" type="video/mp4" />
-    <source src="assets/video/teaching-light.webm" type="video/webm" />
-  </video>
   <button type="button" class="intro-skip" id="introSkip">Skip intro</button>
 </div>
 
@@ -742,6 +732,7 @@
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/intro.js"></script>
+<script src="assets/js/pub-beam.js"></script>
 <script type="module" src="assets/js/luxonnic-glb.js"></script>
 </body>
 </html>
