@@ -191,6 +191,27 @@
         height: 1100px;
       }
     }
+
+    /* Booking form */
+    .bk-sub, .bk-note { color: var(--text-2); font-size: 0.85rem; text-align: center; line-height: 1.7; }
+    .bk-sub { margin: 0.5rem 0 2rem; }
+    .bk-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; }
+    .bk-card { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .bk-card h2 { font-family: "Syne", sans-serif; font-size: 1rem; color: var(--text-1); margin-bottom: 0.9rem; }
+    .bk-days, .bk-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.5rem; }
+    .bk button { font: inherit; cursor: pointer; }
+    .bk-chip { padding: 0.55rem 0.4rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text-1); font-size: 0.8rem; }
+    .bk-chip:hover, .bk-chip:focus-visible { border-color: var(--accent); }
+    .bk-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #080808; }
+    .bk form { display: grid; gap: 0.75rem; margin-top: 1rem; }
+    .bk form[hidden], .bk [hidden] { display: none; }
+    .bk label { display: grid; gap: 0.3rem; color: var(--text-2); font-size: 0.8rem; }
+    .bk input:not([type="checkbox"]), .bk textarea { width: 100%; box-sizing: border-box; padding: 0.6rem 0.75rem; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 8px; color: var(--text-1); font: inherit; }
+    .bk label.bk-check { display: flex; align-items: flex-start; gap: 0.5rem; }
+    .bk-hp { position: absolute; left: -9999px; }
+    .bk-submit { padding: 0.75rem; border: 1px solid var(--accent); border-radius: 3rem; background: var(--accent); color: #080808; }
+    .bk-status { margin-top: 1rem; color: var(--text-1); text-align: center; }
+    @media (max-width: 700px) { .bk-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 
@@ -228,22 +249,37 @@
       id="booking-panel"
       aria-label="Book a 15-minute appointment"
       hidden>
-      <iframe
-        src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lp_Fxa3ZVmDwXOSQvupP4cdbLh1uC4PggJrl4wAipuMVxmhioBGe4gOMS6yfhuyTn2rf66fGC?gv=true"
-        class="gcal-embed"
-        title="Book a 15-minute appointment with In-Ho Baek"
-        loading="lazy">
-      </iframe>
+    <div class="bk">
+    <p class="bk-sub"><span data-i18n="book.sub">Pick a day and a time. Times are shown in your time zone</span> (<span id="tz"></span>).</p>
 
-      <p class="calendar-link">
-        Calendar not loading?
-        <a
-          href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lp_Fxa3ZVmDwXOSQvupP4cdbLh1uC4PggJrl4wAipuMVxmhioBGe4gOMS6yfhuyTn2rf66fGC?gv=true"
-          target="_blank"
-          rel="noopener">
-          Open the booking page in a new tab
-        </a>
-      </p>
+    <div class="bk-grid">
+      <section class="bk-card">
+        <h2 data-i18n="book.day">1. Day</h2>
+        <div class="bk-days" id="days"></div>
+      </section>
+      <section class="bk-card">
+        <h2 data-i18n="book.time">2. Time</h2>
+        <div class="bk-times" id="times"></div>
+        <p class="bk-note" id="hint" data-i18n="book.selectDay">Select a day first.</p>
+      </section>
+    </div>
+
+    <section class="bk-card" id="details" hidden style="margin-top:1rem">
+      <h2 data-i18n="book.details">3. Your details</h2>
+      <p class="bk-note" id="chosen"></p>
+      <form id="form">
+        <label><span data-i18n="book.name">Name</span> <input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label><span data-i18n="book.email">Email</span> <input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+        <label><span data-i18n="book.note">What is it about? (optional)</span> <textarea name="note" rows="3" maxlength="500"></textarea></label>
+        <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="bk-check"><input type="checkbox" required />
+          <span><span data-i18n="book.consent">My name and email may be used to arrange this call</span> (<a href="datenschutz.html#terminbuchung" target="_blank" data-i18n="book.privacy">privacy notice (German)</a>).</span></label>
+        <button class="bk-submit" data-i18n="book.confirm">Confirm booking</button>
+      </form>
+    </section>
+
+    <p class="bk-status" id="status" role="status"></p>
+    </div>
     </section>
 
     <section class="calendar-section" id="availability-panel" hidden>
@@ -256,6 +292,8 @@
   </main>
 
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/booking.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/bundled/locomotive-scroll.min.js"></script>
   <script src="assets/js/smooth-scroll.js"></script>
 
