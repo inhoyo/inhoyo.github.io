@@ -199,6 +199,7 @@ const TRANSLATIONS = {
     'about.skills.li3':   '<strong>Engineering Tools:</strong> MATLAB (simulation &amp; DSP), experimental optical/THz testbeds, oscilloscopes and spectrum analysers, signal generators',
     'about.skills.li4':   '<strong>General:</strong> Electrical &amp; electronics engineering, communication system design, experimental characterisation, project management',
 
+    'book.absent': "Red: absent",
     'book.title': "Book <span>15 minutes</span>",
     'book.sub': "Pick a day and a time. Times are shown in your time zone",
     'book.day': "1. Day",
@@ -472,6 +473,7 @@ const TRANSLATIONS = {
     'about.skills.li3':   '<strong>Werkzeuge:</strong> MATLAB (Simulation &amp; DSP), experimentelle optische/THz-Pr\u00FCfst&auml;nde, Oszilloskope und Spektrumanalysatoren, Signalgeneratoren',
     'about.skills.li4':   '<strong>Allgemein:</strong> Elektro- &amp; Elektroniktechnik, Kommunikationssystementwurf, experimentelle Charakterisierung, Projektmanagement',
 
+    'book.absent': "Rot: abwesend",
     'book.title': "<span>15 Minuten</span> buchen",
     'book.sub': "Wählen Sie Tag und Uhrzeit. Die Zeiten werden in Ihrer Zeitzone angezeigt",
     'book.day': "1. Tag",
@@ -744,6 +746,7 @@ const TRANSLATIONS = {
     'about.skills.li3':   '<strong>도구:</strong> MATLAB(시뮬레이션 및 DSP), 실험적 광학/THz 테스트베드, 오실로스코프 및 스펙트럼 분석기, 신호 발생기',
     'about.skills.li4':   '<strong>일반:</strong> 전기 및 전자 공학, 통신 시스템 설계, 실험적 특성화, 프로젝트 관리',
 
+    'book.absent': "빨간색: 부재",
     'book.title': "<span>15분</span> 예약하기",
     'book.sub': "날짜와 시간을 선택해 주세요. 시간은 현재 계신 지역의 시간대로 표시됩니다",
     'book.day': "1. 날짜",

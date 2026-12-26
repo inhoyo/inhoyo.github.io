@@ -108,6 +108,23 @@
       text-decoration: underline;
     }
 
+    .calendar-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-2);
+      font-size: 0.85rem;
+    }
+
+    .legend-swatch {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 4px;
+      background: rgba(220, 53, 69, 0.2);
+      outline: 1px solid rgba(220, 53, 69, 0.6);
+    }
+
     .months-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -287,6 +304,7 @@
       <p class="calendar-intro">
         Monthly calendar overview for the next 12 months.
       </p>
+      <p class="calendar-legend"><span class="legend-swatch" aria-hidden="true"></span><span data-i18n="book.absent">Red: absent</span></p>
       <div class="months-grid" id="months-grid"></div>
     </section>
   </main>
@@ -408,12 +426,12 @@
             dayCell.setAttribute(
               "aria-label",
               `${MONTH_NAMES[month]} ${dayNumber}, ${year}${
-                hasEvent ? " — calendar event" : ""
+                hasEvent ? " — absent" : ""
               }`
             );
 
             if (hasEvent) {
-              dayCell.title = "There is at least one event on this date";
+              dayCell.title = "Absent";
             }
           }
 
