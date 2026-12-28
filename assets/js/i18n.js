@@ -101,11 +101,11 @@ const TRANSLATIONS = {
     'affiliations.title': 'Affiliations &amp; Memberships',
 
     /* Research spotlights */
-    'research.1.title': 'Terahertz Wireless<br />Communications',
+    'research.1.title': 'Terahertz Wireless Communications',
     'research.1.text':  'Experimental 300&thinsp;GHz (WR-3) transmission systems built on photonic upconversion, from PIN-photodiode transmitters to receiver-side DSP. Demonstrated throughputs beyond 200&thinsp;Gbit/s, with a record <strong>221&thinsp;Gb/s dual-polarisation</strong> link over 500&thinsp;m.',
-    'research.2.title': 'Adaptive Modulation &amp;<br />Converged 6G Links',
+    'research.2.title': 'Adaptive Modulation &amp; Converged 6G Links',
     'research.2.text':  'Rate-adaptive probabilistic shaping approaching the Shannon limit, integrated into converged fiber&ndash;THz backhaul architectures for 6G. The subject of my PhD dissertation at TU Berlin.',
-    'research.3.title': 'Neuromorphic<br />Photonic Computing',
+    'research.3.title': 'Neuromorphic Photonic Computing',
     'research.3.text':  'Optical signal processing on integrated photonic chips using neural networks: modulation format identification, signal correction, and feature extraction, entirely in the optical domain at sub-nanosecond latency.',
 
     /* Publications */
@@ -378,11 +378,11 @@ const TRANSLATIONS = {
 
     'affiliations.title': 'Zugeh&ouml;rigkeiten &amp; Mitgliedschaften',
 
-    'research.1.title': 'Terahertz-<br />Funkkommunikation',
+    'research.1.title': 'Terahertz-Funkkommunikation',
     'research.1.text':  'Experimentelle 300&thinsp;GHz-Funk\u00FCbertragungssysteme (WR-3) mit photonischer Aufw\u00E4rtskonvertierung, von PIN-Photodioden-Sendern bis zur empf&auml;ngerseitigen DSP. Durchs&auml;tze \u00FCber 200&thinsp;Gbit/s sowie ein Rekordwert von <strong>221&thinsp;Gb/s Dual-Polarisation</strong> \u00FCber 500&thinsp;m.',
-    'research.2.title': 'Adaptive Modulation &amp;<br />Konvergierte 6G-Verbindungen',
+    'research.2.title': 'Adaptive Modulation &amp; Konvergierte 6G-Verbindungen',
     'research.2.text':  'Ratenadaptives probabilistisches Shaping nahe der Shannon-Grenze, integriert in konvergierte Glasfaser-THz-Backhaul-Architekturen f\u00FCr 6G. Das Thema meiner Doktorarbeit an der TU Berlin.',
-    'research.3.title': 'Neuromorphe<br />Photonische Datenverarbeitung',
+    'research.3.title': 'Neuromorphe Photonische Datenverarbeitung',
     'research.3.text':  'Optische Signalverarbeitung auf integrierten photonischen Chips mit neuronalen Netzwerken: Modulationsformaterkennung, Signalkorrektur und Merkmalsgewinnung, vollst\u00E4ndig im optischen Bereich mit Sub-Nanosekunden-Latenz.',
 
     'pub.title':     'Publikationen',
@@ -651,11 +651,11 @@ const TRANSLATIONS = {
 
     'affiliations.title': '소속 및 회원 자격',
 
-    'research.1.title': '테라헤르츠<br />무선 통신',
+    'research.1.title': '테라헤르츠 무선 통신',
     'research.1.text':  '광자 업변환 기반의 실험적 300&thinsp;GHz(WR-3) 무선 전송 시스템으로, PIN 광검출기 송신기부터 수신단 DSP까지 다룹니다. 200&thinsp;Gbit/s를 넘는 전송률과 500&thinsp;m 거리에서 기록적인 <strong>221&thinsp;Gb/s 이중 편파</strong> 전송을 시연했습니다.',
-    'research.2.title': '적응형 변조 &amp;<br />융합형 6G 링크',
+    'research.2.title': '적응형 변조 &amp; 융합형 6G 링크',
     'research.2.text':  '섀넌 한계에 근접하는 전송률 적응형 확률적 성상 형성을 융합형 광섬유&ndash;THz 백홀 아키텍처에 적용합니다. TU 베를린 박사 논문의 주제입니다.',
-    'research.3.title': '뉴로모픽<br />포토닉 컴퓨팅',
+    'research.3.title': '뉴로모픽 포토닉 컴퓨팅',
     'research.3.text':  '신경망을 활용한 집적 포토닉 칩 기반 광학 신호 처리로, 변조 형식 식별, 신호 보정, 특징 추출을 나노초 이하의 지연 시간으로 완전히 광 영역에서 수행합니다.',
 
     'pub.title':     '논문',
