@@ -851,20 +851,6 @@ html[lang="de"] :where(
 .venture-grid > * { min-width:0; }
 .venture-lead { margin:1.5rem 0 1rem; color:var(--text-1); }
 .venture-desc { max-width:60ch; }
-.venture-stats {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,4vw,4rem);
-  grid-column:1 / -1; padding-top:2rem; border-top:1px solid var(--border);
-}
-.venture-stat-num {
-  font-family:'Syne',sans-serif;
-  font-weight:800;
-  font-size:clamp(1.7rem,3.2vw,2.4rem);
-  letter-spacing:-0.02em;
-  color:var(--text-1);
-  line-height:1;
-  margin-bottom:0.5rem;
-}
-.venture-stat-label { font-size:0.82rem; color:var(--text-2); max-width:18em; line-height:1.45; }
 .venture-pills { margin-bottom:1.5rem; }
 .venture-link {
   display:inline-flex;
@@ -1153,7 +1139,6 @@ html[lang="de"] :where(
 
   .pub-row { grid-template-columns:2rem 1fr; }
   .pub-row-meta { display:none; }
-  .venture-stats { grid-template-columns:minmax(0,1fr); gap:1.25rem; }
   .news-row { grid-template-columns:1fr; gap:0.35rem; }
   .section-head { grid-template-columns:1fr; }
   .section-head-right { text-align:left; max-width:100%; }

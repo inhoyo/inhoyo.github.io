@@ -74,7 +74,6 @@ function initMotion() {
   var groups = [
     ['.news-list', '.news-row'],
     ['.pub-list', '.pub-row'],
-    ['.venture-stats', '.venture-stat'],
     ['.venture-pills', '.pill']
   ];
 
@@ -99,35 +98,6 @@ function initMotion() {
       });
     }, { threshold: 0.2 });
     io.observe(box);
-  });
-
-  /* 4 · Count-up on the venture numbers (≈10%, 40 MW, 30×) */
-  document.querySelectorAll('.venture-stat-num').forEach(function (el) {
-    var finalText = el.textContent;
-    var m = finalText.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
-    if (!m) return;
-
-    var prefix = m[1];
-    var suffix = m[3];
-    var target = parseFloat(m[2]);
-    var decimals = (m[2].split('.')[1] || '').length;
-    var state = { v: 0 };
-
-    el.textContent = prefix + (0).toFixed(decimals) + suffix;
-
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      anime({
-        targets: state,
-        v: target,
-        duration: 1600,
-        easing: 'easeOutExpo',
-        update: function () { el.textContent = prefix + state.v.toFixed(decimals) + suffix; },
-        complete: function () { el.textContent = finalText; }
-      });
-    }, { threshold: 0.5 });
-    io.observe(el);
   });
 }
 
