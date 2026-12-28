@@ -234,8 +234,8 @@ const TRANSLATIONS = {
     'about.contact.body':  'Fraunhofer Institute for Telecommunications &mdash; Heinrich Hertz Institute (HHI)<br />Department of Photonic Networks and Systems, Berlin, Germany<br /><br />Email: <a href="mailto:in-ho.baek@proton.me">in-ho.baek@proton.me</a><br />LinkedIn: <a href="https://www.linkedin.com/in/in-ho-baek/" target="_blank" rel="noopener">linkedin.com/in/in-ho-baek</a><br />Google Scholar: <a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar Profile</a><br />IEEE Xplore: <a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE Author Profile</a>',
 
     /* ── Redesigned page sections ─────────────────────── */
-    'hero.eyebrow':         'Scientist &nbsp;·&nbsp; PhD (Dr.-Ing.) &nbsp;·&nbsp; Co-Founder &amp; CEO, LUXONNIC',
-    'hero.headline':        'Advancing <span class="accent-text">Photonic Computing</span><br>for AI &amp;<br>6G Networks',
+    'hero.eyebrow':         'Scientist, PhD (Dr.-Ing.), Co-Founder &amp; CEO, LUXONNIC',
+    'hero.headline':        'Advancing <span class="accent-text">Photonic Computing</span> for AI &amp; 6G Networks',
     'hero.desc':            'At Fraunhofer HHI in Berlin, I build the photonic hardware behind AI and 6G: from 300&thinsp;GHz terahertz links beyond 200&thinsp;Gbit/s to neuromorphic photonic chips that compute in light. As Co-Founder &amp; CEO of <strong>LUXONNIC</strong>, I bring this to AI data centers.',
     'hero.btn.collab':      'Let\'s Collaborate',
     'hero.btn.luxonnic':    'Visit LUXONNIC',
@@ -502,8 +502,8 @@ const TRANSLATIONS = {
     'about.contact.title': 'Kontakt',
     'about.contact.body':  'Fraunhofer-Institut f\u00FCr Nachrichtentechnik &mdash; Heinrich-Hertz-Institut (HHI)<br />Abteilung Photonische Netze und Systeme, Berlin, Deutschland<br /><br />E-Mail: <a href="mailto:in-ho.baek@proton.me">in-ho.baek@proton.me</a><br />LinkedIn: <a href="https://www.linkedin.com/in/in-ho-baek/" target="_blank" rel="noopener">linkedin.com/in/in-ho-baek</a><br />Google Scholar: <a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar-Profil</a><br />IEEE Xplore: <a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE-Autorenprofil</a>',
 
-    'hero.eyebrow':         'Wissenschaftler &nbsp;·&nbsp; PhD (Dr.-Ing.) &nbsp;·&nbsp; Mitgründer &amp; CEO, LUXONNIC',
-    'hero.headline':        'Fortschritte in <span class="accent-text">Photonischem Rechnen</span><br>für KI &amp;<br>6G-Netzwerke',
+    'hero.eyebrow':         'Wissenschaftler, PhD (Dr.-Ing.), Mitgründer &amp; CEO, LUXONNIC',
+    'hero.headline':        'Fortschritte in <span class="accent-text">Photonischem Rechnen</span> für KI &amp; 6G-Netzwerke',
     'hero.desc':            'Am Fraunhofer HHI in Berlin entwickle ich die photonische Hardware hinter KI und 6G: von 300-GHz-Terahertz-Strecken mit über 200&thinsp;Gbit/s bis zu neuromorphen photonischen Chips, die im Licht rechnen. Als Mitgründer &amp; CEO von <strong>LUXONNIC</strong> bringe ich das in KI-Rechenzentren.',
     'hero.btn.collab':      'Zusammenarbeiten',
     'hero.btn.luxonnic':    'LUXONNIC besuchen',
@@ -770,8 +770,8 @@ const TRANSLATIONS = {
     'about.contact.title': '연락처',
     'about.contact.body':  '프라운호퍼 통신 연구소 &mdash; 하인리히 헤르츠 연구소 (HHI)<br />광자 네트워크 및 시스템 부서, 베를린, 독일<br /><br />이메일: <a href="mailto:in-ho.baek@proton.me">in-ho.baek@proton.me</a><br />LinkedIn: <a href="https://www.linkedin.com/in/in-ho-baek/" target="_blank" rel="noopener">linkedin.com/in/in-ho-baek</a><br />Google Scholar: <a href="https://scholar.google.ch/citations?user=-MAAoUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar 프로필</a><br />IEEE Xplore: <a href="https://ieeexplore.ieee.org/author/695481177653011" target="_blank" rel="noopener">IEEE 저자 프로필</a>',
 
-    'hero.eyebrow':         '연구원 &nbsp;·&nbsp; 박사(Dr.-Ing.) &nbsp;·&nbsp; LUXONNIC 공동창업자 &amp; CEO',
-    'hero.headline':        '<span class="accent-text">포토닉 컴퓨팅</span>으로<br>AI와 6G 네트워크의<br>발전을 선도하다',
+    'hero.eyebrow':         '연구원, 박사(Dr.-Ing.), LUXONNIC 공동창업자 &amp; CEO',
+    'hero.headline':        '<span class="accent-text">포토닉 컴퓨팅</span>으로 AI와 6G 네트워크의 발전을 선도하다',
     'hero.desc':            '프라운호퍼 HHI 베를린에서 AI와 6G를 뒷받침하는 포토닉 하드웨어를 개발합니다. 300&thinsp;GHz 테라헤르츠 링크에서 200&thinsp;Gbit/s 이상의 전송률을 구현하고, 빛으로 연산하는 뉴로모픽 포토닉 칩을 연구합니다. 또한 AI 데이터센터를 위한 기술을 만드는 <strong>LUXONNIC</strong>의 공동창업자 &amp; CEO입니다.',
     'hero.btn.collab':      '협력 문의',
     'hero.btn.luxonnic':    'LUXONNIC 방문',

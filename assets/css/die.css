@@ -1,0 +1,182 @@
+/* ── Plain geometry on the dark page ─────────────────────────────────────────
+   Square "bond pad" buttons, one wide typeface, tags as plain words and one
+   waveguide down the margin. Colours are the site's own dark ones.
+   Loaded after style.css.
+──────────────────────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap");
+
+:root {
+  --border-2:#EDE8E3; --radius:0;
+  --sans:'Archivo','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+}
+html, body { background:var(--bg); }
+body, p, li, a, button, input, textarea, select { font-family:var(--sans); }
+::selection { background:var(--accent); color:#0C0A09; }
+a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+
+/* type: one family, stretched wide for names and headings */
+h1, h2, h3, h4, .display, .nav-brand, .focus-toggle, .statement-text, .contact-statement,
+.venture-wordmark, .pub-row-body h3, .tl-body h4 {
+  font-family:var(--sans) !important; font-stretch:125%;
+}
+h1, h2, .contact-statement { font-weight:900; letter-spacing:-0.025em; }
+
+/* no eyebrows, no tracked capitals */
+.label, .section-num, .sidebar-card-label, .news-date, .news-tag, .pub-venue-tag, .pub-year-tag,
+.tl-year, .about-section-label .label { text-transform:none; letter-spacing:0; }
+.label, .sidebar-card-label, .about-section-label .label { font-size:1rem; font-weight:700; color:var(--text-1); }
+
+/* navigation */
+.site-nav, .site-nav.scrolled { background:var(--bg); backdrop-filter:none; -webkit-backdrop-filter:none; border-bottom:1px solid var(--border); }
+.nav-links a { color:var(--text-1); font-weight:600; letter-spacing:0; }
+.nav-links a:hover { color:var(--accent); }
+.nav-links .nav-cta, .nav-links .nav-cta:hover { border:0; border-radius:0; background:none; padding:0; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; }
+.nav-hamburger span { background:var(--text-1); }
+.mobile-menu { background:var(--bg); }
+.mobile-menu a { color:var(--text-1); }
+
+/* buttons are bond pads: a square of metal with its opening drawn inside */
+.btn, .pub-toggle {
+  position:relative; border-radius:0; border:0; background:var(--text-1); color:var(--bg) !important;
+  font-weight:700; letter-spacing:0; padding:1.15rem 1.6rem; box-shadow:none; transform:none !important;
+}
+.btn::after, .pub-toggle::after { content:""; position:absolute; inset:5px; border:1px solid currentColor; opacity:0.75; pointer-events:none; }
+.btn::before { display:none; }
+.btn:hover, .pub-toggle:hover { background:var(--accent); color:#0C0A09 !important; }
+.btn-outline, .pub-toggle { background:transparent; color:var(--text-1) !important; box-shadow:inset 0 0 0 2px var(--text-1); }
+.btn-outline::after, .pub-toggle::after { display:none; }
+.btn span, .btn-outline span { color:inherit; }
+
+/* hero */
+.hero { border:0; }
+.hero-name { font-size:clamp(3.6rem,9.2vw,8.8rem); line-height:0.92; margin-bottom:1.25rem; text-wrap:balance; }
+.hero-role { font-size:1.05rem; font-weight:600; color:var(--text-1); max-width:34em; margin-bottom:1.75rem; }
+.hero .hero-headline { font-weight:500; font-stretch:100% !important; font-size:clamp(1.3rem,2.3vw,2.1rem); color:var(--text-1); line-height:1.3; }
+.hero-headline .accent-text { color:var(--accent); font-weight:800; }
+/* photos in square frames */
+.hero-right::before, .hero-right::after { display:none; }
+.hb-col img, .hb-col video { border-radius:0; }
+
+/* statement */
+.statement-text { color:var(--text-1); font-weight:600; }
+.statement-text strong { color:var(--accent); }
+
+/* affiliations: a still band, no sweep or dot grid */
+.affils-section::before, .affils-section::after, .affils-line { display:none; }
+.affils-track a, .affils-track a:hover { transform:none; }
+
+/* section heads: big, left, nothing above or under them */
+.section-head { display:block; border:0; padding-bottom:0; }
+.section-head::after { display:none; }
+.section-title { font-size:clamp(2.3rem,6vw,5.2rem); line-height:0.98; }
+.section-head-right { text-align:left; max-width:34em; margin-top:1rem; font-size:1rem; }
+
+/* tags are words, not chips */
+.news-tag, .news-tag--award, .news-tag--venture, .news-tag--accelerator, .news-tag--pub, .news-tag--teaching, .news-tag--event,
+.pub-venue-tag, .venture-role-badge, .pill {
+  border:0; background:none; padding:0; border-radius:0; color:var(--text-1); font-size:0.9rem; font-weight:800; font-stretch:125%;
+}
+.pub-year-tag { color:var(--text-3); font-size:0.9rem; }
+.pub-row-body p.pub-award, .tl-body p.pub-award, .pub-row-body p.pub-award i, .tl-body p.pub-award i { color:var(--accent); font-weight:800; }
+.pub-section, .news-section, .venture-section, .research-section, .contact-section { background:var(--bg); }
+.news-row, .pub-row { border-color:var(--border); }
+.pub-row:hover { background:var(--surface-2); }
+.pub-row-num { color:var(--text-1) !important; font-family:var(--sans); }
+.pub-first-author-marker { background:var(--text-1); }
+.pub-list > :first-child, .news-list { border-top:1px solid var(--border-2); }
+.news-link, .venture-link, .pub-footer a, .section-head-right a { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+
+/* research */
+.focus-item, .focus-item:last-child { border-color:var(--border); }
+.focus-toggle { color:var(--text-3); }
+.focus-toggle:hover, .focus-item.is-active .focus-toggle { color:var(--text-1); }
+.focus-img { border-radius:0; }
+.is-pinned .focus-item h3::before { background:var(--accent); height:4px; }
+
+/* venture: the chip sits straight on the page */
+.chip-stage, .luxonnic-glb-stage { background:none; border:0; }
+.stage-sweep { display:none; }
+
+/* contact + footer */
+.contact-statement .accent-text, .contact-statement span { color:var(--accent); }
+.contact-email { color:var(--text-1); border-bottom:3px solid var(--text-1); }
+.social-icon { border-radius:0; border:2px solid var(--text-1); color:var(--text-1); }
+.social-icon:hover { background:var(--accent); border-color:var(--accent); color:#0C0A09; }
+.footer-wordmark { display:none; }
+
+/* about */
+.sidebar-card, .about-photo, .tl-body, .about-photo img { border-radius:0; }
+.sidebar-card { background:none; border:1px solid var(--border); }
+.tl-year { color:var(--text-1) !important; font-weight:800; }
+
+/* language switch (styles are injected by i18n.js) */
+html #lang-switcher { background:var(--surface); border:0; border-radius:0; backdrop-filter:none; box-shadow:none; }
+html #lang-switcher .lang-btn { border:0; border-radius:0; color:var(--text-2); }
+html #lang-switcher .lang-btn.active { background:var(--text-1); color:var(--bg); }
+
+/* the waveguide down the left margin (assets/js/waveguide.js) */
+.wg { position:absolute; top:0; left:0; width:100%; pointer-events:none; z-index:2; overflow:hidden; }
+.wg svg { position:absolute; top:0; left:0; fill:none; }
+.wg .wg-base { stroke:var(--border-2); stroke-width:1.5; opacity:0.3; }
+.wg .wg-lit { position:absolute; top:0; left:0; width:100%; overflow:hidden; }
+.wg .wg-lit svg { stroke:var(--accent); stroke-width:2.5; }
+
+/* remaining eyebrows, rules and arrows on the other pages */
+.hero-eyebrow-dot { display:none; }
+.about-section-label::after { display:none; }
+.about-section-label .label { font-size:1.6rem; font-weight:900; font-stretch:125%; }
+
+/* booking pages keep their styles inline, so these are more specific */
+body .booking-option, body .bk-submit, body .bk-chip, body .pw-btn, body .form-submit, body .slot-chip {
+  border-radius:0; border:2px solid var(--text-1); background:transparent; color:var(--text-1); font-weight:700;
+}
+body .bk-submit, body .pw-btn, body .form-submit { background:var(--text-1); color:var(--bg); }
+body .booking-option:hover, body .booking-option[aria-expanded="true"], body .bk-chip:hover, body .bk-chip[aria-pressed="true"],
+body .slot-chip:hover, body .bk-submit:hover, body .pw-btn:hover, body .form-submit:hover {
+  background:var(--accent); border-color:var(--accent); color:#0C0A09; opacity:1;
+}
+
+/* headlines in one colour, broken by the browser */
+.hero-headline .accent-text, .contact-statement .accent-text, .book-hero h1 span, .pw-title span {
+  color:inherit !important; -webkit-text-fill-color:currentColor; background:none; font-weight:inherit;
+}
+.hero .hero-headline { text-wrap:balance; word-break:keep-all; max-width:22ch; }
+.pw-eye { font-size:0.75rem; }
+.pw-input { padding-right:4rem !important; }
+
+@media(max-width:600px){ html .hero .hero-headline { font-size:1.3rem !important; } }
+
+/* ── Sections no longer share one shape ──────────────────────────────────── */
+
+/* News: a tight log, small heading beside dates and sentences */
+.news-section { padding-block:clamp(3rem,6vw,5rem); }
+@media(min-width:900px){
+  .news-section .container { display:grid; grid-template-columns:11rem 1fr; column-gap:2.5rem; align-items:start; }
+  .news-section .news-more { grid-column:2; margin:1.25rem 0 0; justify-self:start; }
+}
+.news-section .section-head { margin-bottom:1rem; }
+.news-section .section-title { font-size:1.35rem; line-height:1.2; }
+.news-section .section-head-right { display:none; }
+.news-section .news-list { border-top:0; }
+.news-section .news-row { grid-template-columns:5.5rem 1fr; gap:1rem; margin:0; padding:0.6rem 0; border:0; border-bottom:1px solid var(--border); }
+.news-section .news-row:first-child { border-top:0; }
+.news-section .news-tag { display:none; }
+.news-section .news-row-body p { display:inline; line-height:1.55; }
+.news-section .news-link { display:inline; margin:0 0 0 0.5em; font-size:0.82rem; white-space:nowrap; }
+
+/* Publications: the most room, one drawing per first-author paper */
+.pub-section { padding-block:clamp(5rem,10vw,9rem); }
+.pub-section .pub-row { grid-template-columns:3rem 12rem 1fr auto; align-items:center; padding-block:2.25rem; }
+.pub-section .pub-row-num { grid-column:1; }
+.pub-section .pub-fig { grid-column:2; width:100%; height:auto; }
+.pub-section .pub-row-body { grid-column:3; }
+.pub-section .pub-row-meta { grid-column:4; }
+.pub-section .pub-row-body h3 { font-size:clamp(1.05rem,1.7vw,1.35rem); }
+@media(max-width:768px){
+  .pub-section .pub-row { grid-template-columns:2rem 1fr; row-gap:0.9rem; }
+  .pub-section .pub-fig { max-width:13rem; justify-self:start; }
+  .pub-section .pub-row-body { grid-column:2; }
+  .news-section .news-row { grid-template-columns:1fr; gap:0.15rem; }
+}
+
+.focus-img[src$=".svg"] { object-fit:contain; background:var(--bg); filter:none; }
