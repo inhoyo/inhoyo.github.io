@@ -35,8 +35,9 @@ body {
   overflow-x: clip;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
+/* only for browsers without clip: "hidden" on body would stop sticky sections */
+@supports not (overflow-x: clip) { body { overflow-x: hidden; } }
 img,video { display:block; max-width:100%; }
 a { color:inherit; text-decoration:none; }
 ul,ol { list-style:none; }
@@ -582,6 +583,49 @@ html[lang="de"] :where(
   .focus-img { position:absolute; top:0; right:0; width:52%; height:100%; aspect-ratio:auto; margin:0; }
   .focus.is-ready .focus-img { opacity:0; transition:opacity 0.5s ease; }
   .focus.is-ready .is-active .focus-img { opacity:1; }
+}
+
+/* Pinned: the scroll plays through the topics (class set by focus.js) */
+.research-section.is-pinned { height:340svh; padding-top:0; padding-bottom:0; }
+.is-pinned .research-pin { position:sticky; top:var(--nav-h); height:calc(100svh - var(--nav-h)); display:flex; flex-direction:column; justify-content:center; }
+.is-pinned .research-pin > .container { width:100%; }
+.is-pinned .focus { margin-top:clamp(1rem,4vh,3.5rem); }
+/* each topic's rule fills while you read it */
+.is-pinned .focus-item h3 { position:relative; }
+.is-pinned .focus-item h3::before { content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--accent); transform-origin:left; transform:scaleX(var(--p,0)); }
+.is-pinned .focus-item:not(.is-active) h3::before { opacity:0; }
+.is-pinned .focus-img { visibility:visible; }
+.focus.is-ready .focus-img { will-change:clip-path; }
+.research-section.is-pinned .focus .focus-img { opacity:1; transition:none; }
+@media (max-width:899px) {
+  .is-pinned .section-head-right { display:none; }
+  .is-pinned .focus { position:relative; padding-top:calc(24svh + 1rem); }
+  .is-pinned .focus-img { position:absolute; top:0; left:0; width:100%; height:24svh; aspect-ratio:auto; margin:0; }
+  .is-pinned .focus-toggle { padding:0.9rem 0; font-size:1.05rem; }
+  .is-pinned .focus-detail-inner p { padding-bottom:1rem; font-size:0.86rem; line-height:1.65; }
+}
+
+@media (max-height:820px) {
+  .is-pinned .section-head-right { display:none; }
+  .is-pinned .section-title { font-size:clamp(1.6rem,5vh,2.6rem); }
+  .is-pinned .focus { margin-top:1.25rem; }
+  .is-pinned .focus-toggle { padding:0.8rem 0; font-size:clamp(1rem,1.5vw,1.3rem); }
+  .is-pinned .focus-detail-inner p { padding-bottom:0.9rem; font-size:0.85rem; line-height:1.6; }
+}
+
+/* the whole stage has to sit inside one screen */
+.is-pinned .section-head { margin-bottom:0; }
+@media (min-width:900px) {
+  .is-pinned .focus { min-height:0; height:min(30rem,54svh); }
+}
+@media (max-width:899px) {
+  .is-pinned .research-pin { padding-bottom:3.5rem; } /* clear of the language switch */
+  .is-pinned .section-title { font-size:1.6rem; }
+  .is-pinned .section-head { gap:0; padding-bottom:0.75rem; }
+  .is-pinned .focus { margin-top:0.9rem; padding-top:calc(21svh + 0.75rem); }
+  .is-pinned .focus-img { height:21svh; }
+  .is-pinned .focus-toggle { padding:0.65rem 0; font-size:1rem; }
+  .is-pinned .focus-detail-inner p { padding-bottom:0.65rem; font-size:0.83rem; line-height:1.55; }
 }
 
 /* ── Publications — row style ────────────────────────────────────────────── */
