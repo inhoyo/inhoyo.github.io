@@ -1,0 +1,50 @@
+/* Calmer pass: one heading size, one left edge, even spacing, easier reading. */
+:root { --section-py:clamp(4.5rem,8vw,7rem); --text-body:#bcb6b0; --text-3:#8f8982; --ease-house:cubic-bezier(.16,1,.3,1); }
+
+/* type: the wide cut is kept for the name, everything else relaxes */
+h2, h3, h4, .section-title, .focus-toggle, .statement-text, .contact-statement { font-stretch:108%; font-weight:700; }
+.section-title, .pub-section .section-title { font-size:clamp(2rem,3.6vw,3.1rem); line-height:1.05; letter-spacing:-0.02em; }
+.contact-statement { font-size:clamp(2.2rem,5vw,4.2rem); line-height:1.08; }
+.statement-text { font-weight:500; line-height:1.45; letter-spacing:-0.015em; }
+.section-head { margin-bottom:2.5rem; }
+.section-head-right { margin-top:0.75rem; color:var(--text-body); line-height:1.65; }
+
+/* News keeps its tight rows but shares the left edge of every other section */
+.news-section { padding-block:var(--section-py); }
+@media(min-width:900px){
+  .news-section .container { display:block; }
+  .news-section .news-more { margin:1.5rem 0 0; }
+}
+.news-section .section-head { margin-bottom:2rem; }
+.news-section .section-title { font-size:clamp(2rem,3.6vw,3.1rem); line-height:1.05; }
+.news-section .news-row { grid-template-columns:7rem minmax(0,48rem); padding:0.95rem 0; }
+.news-section .news-row-body p { font-size:0.95rem; }
+
+/* affiliations: readable marks, no grey slab */
+.affils-section { background:none; border-block:1px solid var(--border); }
+.affils-track a { opacity:0.8; transition:opacity 0.3s var(--ease-house); }
+.affils-track a:hover { opacity:1; }
+
+/* research and publications */
+.focus-toggle { font-size:clamp(1.05rem,1.5vw,1.3rem); }
+.focus-detail-inner p { font-size:0.95rem; }
+.pub-section { padding-block:var(--section-py); }
+.pub-section .pub-row { padding-block:1.75rem; }
+.pub-section .pub-row-body h3 { font-size:clamp(1.02rem,1.4vw,1.18rem); font-weight:600; }
+.pub-row-body p { font-size:0.87rem; }
+.venture-lead, .venture-desc { font-size:1.02rem; line-height:1.7; }
+
+/* the margin waveguide is a quiet thread now */
+.wg { opacity:0.55; }
+.wg .wg-lit svg { stroke-width:1.5; }
+
+/* one soft entrance everywhere */
+.fade-up { transition:opacity 0.9s var(--ease-house), transform 0.9s var(--ease-house); }
+.btn { transition:background 0.35s var(--ease-house), color 0.35s var(--ease-house), border-color 0.35s var(--ease-house); }
+
+@media(max-width:768px){
+  .news-section .news-row { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce){ .fade-up { transition:none; } }
+
+.pub-section .pub-row .pub-row-body h3, .news-date, .pub-venue-tag { font-stretch:100%; }

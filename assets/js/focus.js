@@ -1,6 +1,6 @@
 /* Research areas: one open topic (and its picture) at a time.
    When it fits the screen, the section pins and the scroll plays through the
-   three topics, wiping one picture over the last. Otherwise (short screens,
+   three topics, fading one picture into the next. Otherwise (short screens,
    reduced motion) it is a plain click-to-open list. */
 (function () {
   'use strict';
@@ -52,10 +52,10 @@
     items.forEach(function (it, k) {
       it.style.setProperty('--p', Math.min(1, Math.max(0, x - k)).toFixed(3));
       if (!k) return;
-      /* picture k wipes in around the boundary between topic k-1 and k */
+      /* picture k fades in around the boundary between topic k-1 and k */
       var t = Math.min(1, Math.max(0, (x - k + 0.25) / 0.5));
       t = t * t * (3 - 2 * t);
-      imgs[k].style.clipPath = 'inset(' + ((1 - t) * 100).toFixed(2) + '% 0 0 0)';
+      imgs[k].style.opacity = t.toFixed(3);
     });
     open(items[Math.min(n - 1, Math.floor(x))]);
   }
@@ -68,7 +68,7 @@
       pinned = fits();
       section.classList.toggle('is-pinned', pinned);
     }
-    if (!pinned) imgs.forEach(function (img) { img.style.clipPath = ''; });
+    if (!pinned) imgs.forEach(function (img) { img.style.opacity = ''; });
     queue();
   }
 
