@@ -13,7 +13,8 @@
   var html = document.documentElement;
   var done = false;
   var fallbackTimer = null;
-  var TITLE_AT = 4.1; // seconds into the video, once the mark has formed
+  var TITLE_AT = 3.9; // seconds into the video, once the mark has formed
+  var SPEED = 1.7;
 
   function markSeen() {
     try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* storage blocked: fine */ }
@@ -56,7 +57,7 @@
   });
 
   // Safety net: never trap the page if playback stalls.
-  fallbackTimer = setTimeout(finish, 14000);
+  fallbackTimer = setTimeout(finish, 9000);
 
   // Phones held upright get their own cut, so nothing is cropped away.
   var portrait = window.matchMedia && window.matchMedia('(max-aspect-ratio: 4/5)').matches;
@@ -70,10 +71,11 @@
   });
   source.addEventListener('error', finish); // fires when no source could be played
   video.addEventListener('error', finish);
-  video.addEventListener('ended', function () { setTimeout(finish, 600); }); // let the title be read
+  video.addEventListener('ended', function () { setTimeout(finish, 350); }); // let the title be read
   video.addEventListener('timeupdate', function () {
     if (video.currentTime >= TITLE_AT) overlay.classList.add('is-title-on');
   });
+  video.defaultPlaybackRate = SPEED; // survives load()
   video.load();
   var p = video.play();
   if (p && typeof p.catch === 'function') {
